@@ -5,7 +5,10 @@ import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -76,7 +79,7 @@ public class ProductController {
 	}
 	
 	
-	@RequestMapping("/saveProduct")
+	@PostMapping("/saveProduct")
 	public String saveProduct()
 	{
 		Product p1=new Product();
@@ -88,5 +91,19 @@ public class ProductController {
 		
 		productService.saveProduct(p1);
 		return "Record Inserted";
+	}
+	
+	@PostMapping("/saveProduct1")
+	public ResponseEntity<String> saveProduct1()
+	{
+		Product p1=new Product();
+		p1.setCategory("electronics");
+		p1.setDescription("Dell Inspiron 15 inch monitor 256GB RAM 1TB SSD");
+		p1.setImage("https://fakestoreapi.com/img/81QpkIctqPL._AC_SX679_t.png");
+		p1.setPrice(200.0);
+		p1.setTitle("laptop");
+		
+		productService.saveProduct(p1);
+		return new ResponseEntity<String>("Record Inserted",HttpStatus.CREATED);
 	}
 }
