@@ -8,8 +8,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.upgrad.UpgradBatch13Springboot.entity.Product;
@@ -106,4 +108,109 @@ public class ProductController {
 		productService.saveProduct(p1);
 		return new ResponseEntity<String>("Record Inserted",HttpStatus.CREATED);
 	}
+	
+	@PostMapping("/saveProductUsingRequestParam")
+	public ResponseEntity<String> saveProductUsingRequestParam(
+			@RequestParam("a") String cat,
+			@RequestParam("b") String des,
+			@RequestParam("c") String img,
+			@RequestParam("d") double pr,
+			@RequestParam("e") String tit
+			
+			)
+	{
+		Product p1=new Product();
+		p1.setCategory(cat);
+		p1.setDescription(des);
+		p1.setImage(img);
+		p1.setPrice(pr);
+		p1.setTitle(tit);
+		
+		productService.saveProduct(p1);
+		return new ResponseEntity<String>("Record Inserted",HttpStatus.CREATED);
+	}
+	
+	@PostMapping("/saveProductUsingRequestParam1")
+	public ResponseEntity<String> saveProductUsingRequestParam1(
+			@RequestParam String category1,
+			@RequestParam String description1,
+			@RequestParam String image1,
+			@RequestParam double price1,
+			@RequestParam String title1
+			)
+	{
+		Product p1=new Product();
+		p1.setCategory(category1);
+		p1.setDescription(description1);
+		p1.setImage(image1);
+		p1.setPrice(price1);
+		p1.setTitle(title1);
+		
+		productService.saveProduct(p1);
+		return new ResponseEntity<String>("Record Inserted",HttpStatus.CREATED);
+	}
+	
+	@PostMapping("/saveProductUsingPathVariable/{a}/{b}/{c}/{d}/{e}")
+	public ResponseEntity<String> saveProductUsingPathVariable(
+			@PathVariable("a") String cat,
+			@PathVariable("b") String des,
+			@PathVariable("c") String img,
+			@PathVariable("d") double pr,
+			@PathVariable("e") String tit
+			
+			)
+	{
+		Product p1=new Product();
+		p1.setCategory(cat);
+		p1.setDescription(des);
+		p1.setImage(img);
+		p1.setPrice(pr);
+		p1.setTitle(tit);
+		
+		productService.saveProduct(p1);
+		return new ResponseEntity<String>("Record Inserted",HttpStatus.CREATED);
+	}
+	
+	@PostMapping("/saveProductUsingPathVariable1/{cat}/{des}/{img}/{pr}/{tit}")
+	public ResponseEntity<Product> saveProductUsingPathVariable1(
+			@PathVariable String cat,
+			@PathVariable String des,
+			@PathVariable String img,
+			@PathVariable double pr,
+			@PathVariable String tit
+			
+			)
+	{
+		Product p1=new Product();
+		p1.setCategory(cat);
+		p1.setDescription(des);
+		p1.setImage(img);
+		p1.setPrice(pr);
+		p1.setTitle(tit);
+		
+		Product prod=productService.saveProduct1(p1);
+		return new ResponseEntity<Product>(prod,HttpStatus.CREATED);
+	}
+	
+	
+	@PostMapping("/saveProductUsinRequestBody")
+	public ResponseEntity<Product> saveProductUsinRequestBody(Product p1)
+	{
+		Product prod=productService.saveProduct1(p1);
+		return new ResponseEntity<Product>(prod,HttpStatus.CREATED);
+	}
+	
+	
 }
+
+
+/*
+{
+    "id": 11,
+    "title": "made from pure cotton",
+    "price": 300.0,
+    "description": "denim jacket",
+    "category": "clothes",
+    "image": "image1"
+}
+*/

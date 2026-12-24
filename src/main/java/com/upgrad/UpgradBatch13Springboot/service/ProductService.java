@@ -16,5 +16,11 @@ public class ProductService {
 		productRepository.save(p1);
 		
 	}
+	
+	
+	public Product saveProduct1(Product p1) {
+		return productRepository.save(p1);
+		
+	}
 
 }
