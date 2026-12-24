@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -194,12 +195,19 @@ public class ProductController {
 	
 	
 	@PostMapping("/saveProductUsinRequestBody")
-	public ResponseEntity<Product> saveProductUsinRequestBody(Product p1)
+	public ResponseEntity<Product> saveProductUsinRequestBody(@RequestBody Product p1)
 	{
 		Product prod=productService.saveProduct1(p1);
 		return new ResponseEntity<Product>(prod,HttpStatus.CREATED);
 	}
 	
+	
+	@PostMapping("/saveMultipleProductUsinRequestBody")
+	public ResponseEntity<List<Product>> saveMultipleProductUsinRequestBody(@RequestBody List<Product> products)
+	{
+		List<Product> prod=productService.saveMultipleProduct(products);
+		return new ResponseEntity<List<Product>>(products,HttpStatus.CREATED);
+	}
 	
 }
 

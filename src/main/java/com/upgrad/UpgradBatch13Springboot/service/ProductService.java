@@ -1,5 +1,7 @@
 package com.upgrad.UpgradBatch13Springboot.service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +23,11 @@ public class ProductService {
 	public Product saveProduct1(Product p1) {
 		return productRepository.save(p1);
 		
+	}
+
+
+	public List<Product> saveMultipleProduct(List<Product> products) {
+		return productRepository.saveAll(products);
 	}
 
 }
