@@ -30,4 +30,9 @@ public class ProductService {
 		return productRepository.saveAll(products);
 	}
 
+
+	public List<Product> readProducts() {
+		return productRepository.findAll();
+	}
+
 }

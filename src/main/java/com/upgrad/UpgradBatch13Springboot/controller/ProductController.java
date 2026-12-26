@@ -206,7 +206,14 @@ public class ProductController {
 	public ResponseEntity<List<Product>> saveMultipleProductUsinRequestBody(@RequestBody List<Product> products)
 	{
 		List<Product> prod=productService.saveMultipleProduct(products);
-		return new ResponseEntity<List<Product>>(products,HttpStatus.CREATED);
+		return new ResponseEntity<List<Product>>(prod,HttpStatus.CREATED);
+	}
+	
+	@GetMapping("/readProducts")
+	public ResponseEntity<List<Product>> readProducts()
+	{
+		List<Product> prod=productService.readProducts();
+		return new ResponseEntity<List<Product>>(prod,HttpStatus.CREATED);
 	}
 	
 }
