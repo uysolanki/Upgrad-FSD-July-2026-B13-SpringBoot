@@ -3,6 +3,7 @@ package com.upgrad.UpgradBatch13Springboot.controller;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.upgrad.UpgradBatch13Springboot.entity.Product;
+import com.upgrad.UpgradBatch13Springboot.exception.ProductNotFoundException;
 import com.upgrad.UpgradBatch13Springboot.service.ProductService;
 
 @RestController
@@ -214,6 +216,42 @@ public class ProductController {
 	{
 		List<Product> prod=productService.readProducts();
 		return new ResponseEntity<List<Product>>(prod,HttpStatus.CREATED);
+	}
+	
+	@GetMapping("/readProduct/{prodId}")
+	public ResponseEntity<Product> readProduct(@PathVariable int prodId)
+	{
+		Product prod=productService.readProduct(prodId);
+		return new ResponseEntity<Product>(prod,HttpStatus.CREATED);
+	}
+	
+	@GetMapping("/readProductWithPredefinedEH/{prodId}")
+	public ResponseEntity<?> readProductWithPredefinedEH(@PathVariable int prodId)
+	{
+		try
+		{
+		Product prod=productService.readProductWithPredefinedEH(prodId);
+		return new ResponseEntity<Product>(prod,HttpStatus.OK);
+		}
+		catch(NoSuchElementException ex1)
+		{
+			return new ResponseEntity<String>(ex1.getMessage(),HttpStatus.BAD_REQUEST);
+		}
+	}
+	
+	
+	@GetMapping("/readProductWithUserdefinedEH/{prodId}")
+	public ResponseEntity<?> readProductWithEH(@PathVariable int prodId)
+	{
+		try
+		{
+		Product prod=productService.readProductWithUserdefinedEH(prodId);
+		return new ResponseEntity<Product>(prod,HttpStatus.OK);
+		}
+		catch(ProductNotFoundException ex1)
+		{
+			return new ResponseEntity<String>(ex1.getMessage(),HttpStatus.BAD_REQUEST);
+		}
 	}
 	
 }

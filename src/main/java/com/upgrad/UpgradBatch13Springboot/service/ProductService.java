@@ -1,11 +1,13 @@
 package com.upgrad.UpgradBatch13Springboot.service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.upgrad.UpgradBatch13Springboot.entity.Product;
+import com.upgrad.UpgradBatch13Springboot.exception.ProductNotFoundException;
 import com.upgrad.UpgradBatch13Springboot.repository.ProductRepository;
 
 @Service
@@ -33,6 +35,26 @@ public class ProductService {
 
 	public List<Product> readProducts() {
 		return productRepository.findAll();
+	}
+
+
+	public Product readProduct(int prodId) {
+		return productRepository.findById(prodId).get();
+	}
+
+
+	public Product readProductWithPredefinedEH(int prodId) throws NoSuchElementException
+	{
+		if(productRepository.existsById(prodId))
+			throw new NoSuchElementException("The Product with ID "+prodId+ " does not exist" );
+		return productRepository.findById(prodId).get();
+	}
+
+
+	public Product readProductWithUserdefinedEH(int prodId) {
+		if(!productRepository.existsById(prodId))
+			throw new ProductNotFoundException("The Product with ID "+prodId+ " does not exist" );
+		return productRepository.findById(prodId).get();
 	}
 
 }
