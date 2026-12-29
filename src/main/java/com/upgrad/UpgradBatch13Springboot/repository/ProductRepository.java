@@ -12,4 +12,6 @@ public interface ProductRepository extends JpaRepository<Product, Integer>
 {
 
 	List<Product> findByPriceGreaterThanEqual(double d);   //1000.0
+	
+	List<Product> findByCategory(String s);   //Electronics
 }

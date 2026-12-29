@@ -8,9 +8,11 @@ import java.util.NoSuchElementException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -277,9 +279,33 @@ public class ProductController {
 	@GetMapping("/readProductGreaterThanPrice/{basePrice}")
 	public ResponseEntity<List<Product>> readProductGreaterThanPrice(@PathVariable double basePrice)
 	{
-		
 		List<Product> products=productService.readProductGreaterThanPrice(basePrice);
 		return new ResponseEntity<List<Product>>(products,HttpStatus.OK);
+		
+	}
+	
+	@GetMapping("/filterProductsByCategory/{category}")
+	public ResponseEntity<List<Product>> filterProductsByCategory(@PathVariable String category)
+	{
+		List<Product> products=productService.filterProductsByCategory(category);
+		return new ResponseEntity<List<Product>>(products,HttpStatus.OK);
+		
+	}
+	
+	
+	@DeleteMapping("/deleteProductsByID/{prodId}")
+	public ResponseEntity<String> deleteProductsByID(@PathVariable int prodId)
+	{
+		productService.deleteProductsByID(prodId);
+		return new ResponseEntity<String>("product Deleted with ID" + prodId,HttpStatus.OK);
+		
+	}
+	
+	@PutMapping("/updateProduct/{prodId}")
+	public ResponseEntity<String> updateProduct(@PathVariable int prodId, @RequestBody Product newValus)
+	{
+		productService.updateProduct(prodId,newValus);
+		return new ResponseEntity<String>("product Updated with ID" + prodId,HttpStatus.OK);
 		
 	}
 }

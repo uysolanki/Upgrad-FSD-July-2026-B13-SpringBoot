@@ -60,4 +60,31 @@ public class ProductService {
 		return productRepository.findByPriceGreaterThanEqual(basePrice);
 	}
 
+
+	public List<Product> filterProductsByCategory(String category) {
+		return productRepository.findByCategory(category);
+	}
+
+
+	public void deleteProductsByID(int prodId) throws ProductNotFoundException {
+		if(!productRepository.existsById(prodId))
+			throw new ProductNotFoundException("The Product with ID "+prodId+ " does not exist" );
+		productRepository.deleteById(prodId);
+		
+	}
+
+
+	public void updateProduct(int prodId, Product newValues) {
+		
+		Product prodFromDB=readProduct(prodId);
+		prodFromDB.setCategory(newValues.getCategory());
+		prodFromDB.setDescription(newValues.getDescription());
+		prodFromDB.setImage(newValues.getImage());
+		prodFromDB.setPrice(newValues.getPrice());
+		prodFromDB.setTitle(newValues.getTitle());
+		
+		productRepository.save(prodFromDB);
+		
+	}
+
 }
