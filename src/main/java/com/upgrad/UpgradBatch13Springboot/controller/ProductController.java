@@ -215,14 +215,14 @@ public class ProductController {
 	public ResponseEntity<List<Product>> readProducts()
 	{
 		List<Product> prod=productService.readProducts();
-		return new ResponseEntity<List<Product>>(prod,HttpStatus.CREATED);
+		return new ResponseEntity<List<Product>>(prod,HttpStatus.OK);
 	}
 	
 	@GetMapping("/readProduct/{prodId}")
 	public ResponseEntity<Product> readProduct(@PathVariable int prodId)
 	{
 		Product prod=productService.readProduct(prodId);
-		return new ResponseEntity<Product>(prod,HttpStatus.CREATED);
+		return new ResponseEntity<Product>(prod,HttpStatus.OK);
 	}
 	
 	@GetMapping("/readProductWithPredefinedEH/{prodId}")
@@ -235,7 +235,9 @@ public class ProductController {
 		}
 		catch(NoSuchElementException ex1)
 		{
-			return new ResponseEntity<String>(ex1.getMessage(),HttpStatus.BAD_REQUEST);
+//			return new ResponseEntity<String>(ex1.getMessage(),HttpStatus.BAD_REQUEST);
+			return new ResponseEntity<String>("The Product with ID "+prodId+ " does not exist",HttpStatus.BAD_REQUEST);
+			 
 		}
 	}
 	
@@ -254,6 +256,32 @@ public class ProductController {
 		}
 	}
 	
+	
+	@GetMapping("/readProductWithPredefinedEH1/{prodId}")
+	public ResponseEntity<?> readProductWithPredefinedEH1(@PathVariable int prodId)
+	{
+		Product prod=productService.readProductWithPredefinedEH(prodId);
+		return new ResponseEntity<Product>(prod,HttpStatus.OK);
+	}
+	
+	
+	@GetMapping("/readProductWithUserdefinedEH1/{prodId}")
+	public ResponseEntity<?> readProductWithEH1(@PathVariable int prodId)
+	{
+		
+		Product prod=productService.readProductWithUserdefinedEH(prodId);
+		return new ResponseEntity<Product>(prod,HttpStatus.OK);
+		
+	}
+	
+	@GetMapping("/readProductGreaterThanPrice/{basePrice}")
+	public ResponseEntity<List<Product>> readProductGreaterThanPrice(@PathVariable double basePrice)
+	{
+		
+		List<Product> products=productService.readProductGreaterThanPrice(basePrice);
+		return new ResponseEntity<List<Product>>(products,HttpStatus.OK);
+		
+	}
 }
 
 

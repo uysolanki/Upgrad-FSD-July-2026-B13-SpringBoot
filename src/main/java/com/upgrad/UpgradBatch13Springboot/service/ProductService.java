@@ -45,16 +45,19 @@ public class ProductService {
 
 	public Product readProductWithPredefinedEH(int prodId) throws NoSuchElementException
 	{
-		if(productRepository.existsById(prodId))
-			throw new NoSuchElementException("The Product with ID "+prodId+ " does not exist" );
 		return productRepository.findById(prodId).get();
 	}
 
 
-	public Product readProductWithUserdefinedEH(int prodId) {
+	public Product readProductWithUserdefinedEH(int prodId) throws ProductNotFoundException {
 		if(!productRepository.existsById(prodId))
 			throw new ProductNotFoundException("The Product with ID "+prodId+ " does not exist" );
 		return productRepository.findById(prodId).get();
+	}
+
+
+	public List<Product> readProductGreaterThanPrice(double basePrice) {
+		return productRepository.findByPriceGreaterThanEqual(basePrice);
 	}
 
 }
