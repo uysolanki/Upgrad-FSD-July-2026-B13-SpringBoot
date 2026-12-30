@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.upgrad.UpgradBatch13Springboot.dto.ProductDTO;
 import com.upgrad.UpgradBatch13Springboot.entity.Product;
 import com.upgrad.UpgradBatch13Springboot.exception.ProductNotFoundException;
 import com.upgrad.UpgradBatch13Springboot.service.ProductService;
@@ -203,6 +204,15 @@ public class ProductController {
 	{
 		Product prod=productService.saveProduct1(p1);
 		return new ResponseEntity<Product>(prod,HttpStatus.CREATED);
+	}
+	
+	
+
+	@PostMapping("/saveProductUsingDTO")
+	public ResponseEntity<ProductDTO> saveProductUsingDTO(@RequestBody ProductDTO productDto)
+	{
+		 ProductDTO prodDto=productService.saveProductUsingDTO(productDto);
+		return new ResponseEntity<ProductDTO>(prodDto,HttpStatus.CREATED);
 	}
 	
 	

@@ -3,9 +3,11 @@ package com.upgrad.UpgradBatch13Springboot.service;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.upgrad.UpgradBatch13Springboot.dto.ProductDTO;
 import com.upgrad.UpgradBatch13Springboot.entity.Product;
 import com.upgrad.UpgradBatch13Springboot.exception.ProductNotFoundException;
 import com.upgrad.UpgradBatch13Springboot.repository.ProductRepository;
@@ -15,6 +17,9 @@ public class ProductService {
 	
 	@Autowired
 	ProductRepository productRepository;
+	
+	@Autowired
+	ModelMapper modelMapper;
 
 	public void saveProduct(Product p1) {
 		productRepository.save(p1);
@@ -85,6 +90,15 @@ public class ProductService {
 		
 		productRepository.save(prodFromDB);
 		
+	}
+
+
+	public ProductDTO saveProductUsingDTO(ProductDTO productDto) {
+		Product product=modelMapper.map(productDto, Product.class);
+		
+		Product productSavedInDB=productRepository.save(product);
+		
+		return modelMapper.map(productSavedInDB, ProductDTO.class);
 	}
 
 }
