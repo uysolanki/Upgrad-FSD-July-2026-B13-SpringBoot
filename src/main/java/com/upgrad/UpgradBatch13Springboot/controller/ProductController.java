@@ -223,6 +223,14 @@ public class ProductController {
 		return new ResponseEntity<List<Product>>(prod,HttpStatus.CREATED);
 	}
 	
+	
+	@PostMapping("/saveMultipleProductUsinDTO")
+	public ResponseEntity<List<ProductDTO>> saveMultipleProductUsinDTO(@RequestBody List<ProductDTO> productDtos)
+	{
+		List<ProductDTO> proddtos=productService.saveMultipleProductUsinDTO(productDtos);
+		return new ResponseEntity<List<ProductDTO>>(proddtos,HttpStatus.CREATED);
+	}
+	
 	@GetMapping("/readProducts")
 	public ResponseEntity<List<Product>> readProducts()
 	{

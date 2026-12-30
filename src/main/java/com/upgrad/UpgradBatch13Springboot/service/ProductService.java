@@ -101,4 +101,18 @@ public class ProductService {
 		return modelMapper.map(productSavedInDB, ProductDTO.class);
 	}
 
+
+	public List<ProductDTO> saveMultipleProductUsinDTO(List<ProductDTO> productDtos) {
+		
+		List<Product> products =productDtos.stream().map(
+				dto->modelMapper.map(dto, Product.class)
+				).toList();
+		
+		List<Product> productsStoredInDB=productRepository.saveAll(products);
+		
+		return productsStoredInDB.stream().map(
+				prod->modelMapper.map(prod, ProductDTO.class)
+				).toList();
+	}
+
 }
