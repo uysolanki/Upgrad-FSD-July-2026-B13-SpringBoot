@@ -23,6 +23,8 @@ import com.upgrad.UpgradBatch13Springboot.entity.Product;
 import com.upgrad.UpgradBatch13Springboot.exception.ProductNotFoundException;
 import com.upgrad.UpgradBatch13Springboot.service.ProductService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/product")
 public class ProductController {
@@ -325,6 +327,14 @@ public class ProductController {
 		productService.updateProduct(prodId,newValus);
 		return new ResponseEntity<String>("product Updated with ID" + prodId,HttpStatus.OK);
 		
+	}
+	
+	
+	@PostMapping("/saveProductUsingDTOAndValidation")
+	public ResponseEntity<ProductDTO> saveProductUsingDTOAndValidation(@Valid @RequestBody ProductDTO productDto)
+	{
+		 ProductDTO prodDto=productService.saveProductUsingDTO(productDto);
+		return new ResponseEntity<ProductDTO>(prodDto,HttpStatus.CREATED);
 	}
 }
 
